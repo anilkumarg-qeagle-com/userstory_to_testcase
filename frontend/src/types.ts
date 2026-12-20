@@ -2,6 +2,7 @@ export interface GenerateRequest {
   storyTitle: string
   acceptanceCriteria: string
   description?: string
+  summary?: string
   additionalInfo?: string
 }
 

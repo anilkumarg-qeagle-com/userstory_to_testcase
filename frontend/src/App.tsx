@@ -7,6 +7,7 @@ function App() {
     storyTitle: '',
     acceptanceCriteria: '',
     description: '',
+    summary: '',
     additionalInfo: ''
   })
   const [results, setResults] = useState<GenerateResponse | null>(null)
@@ -32,6 +33,7 @@ function App() {
       setFormData({
         storyTitle: story.storyTitle,
         description: story.description,
+        summary: '',
         acceptanceCriteria: story.acceptanceCriteria,
         additionalInfo: story.additionalInfo
       })
@@ -625,6 +627,24 @@ function App() {
                 onChange={(e) => handleInputChange('storyTitle', e.target.value)}
                 placeholder="Enter the user story title..."
                 required
+                spellCheck={false}
+                data-gramm="false"
+                data-gramm_editor="false"
+                data-enable-grammarly="false"
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="summary" className="form-label">
+                Summary
+              </label>
+              <input
+                type="text"
+                id="summary"
+                className="form-input"
+                value={formData.summary}
+                onChange={(e) => handleInputChange('summary', e.target.value)}
+                placeholder="Short summary of the story (optional)..."
                 spellCheck={false}
                 data-gramm="false"
                 data-gramm_editor="false"
